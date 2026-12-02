@@ -1,7 +1,6 @@
 .DS_Store
 .idea/
 docx_templater*gem
-Gemfile.lock
 ### Ruby template
 *.gem
 *.rbc

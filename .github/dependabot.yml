@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "thursday"
+      time: "04:00"
+      timezone: "Asia/Tokyo"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # 公開から 7 日経った版だけを、更新の対象にする
+    cooldown:
+      default-days: 7
+    # 更新の PR をまとめる（rubocop 系は検査の項目が変わりやすいので分ける）
+    groups:
+      rubocop:
+        patterns:
+          - "rubocop*"
+      others:
+        patterns:
+          - "*"
+    target-branch: master
+    open-pull-requests-limit: 10
+    rebase-strategy: disabled
